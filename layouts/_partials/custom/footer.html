@@ -1,0 +1,11 @@
+{{- $ctx := .context -}}
+<div class="jv-footer">
+  <p>&copy; {{ now.Year }} {{ site.Params.author.name }}. {{ T "footerNote" }}</p>
+  <nav aria-label="{{ T "footerNav" }}">
+    {{ with site.GetPage "/archives" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    {{ with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    <a href="{{ "index.xml" | relLangURL }}">RSS</a>
+    <a href="{{ site.Params.social.github }}" rel="me">GitHub</a>
+    <a href="{{ site.Params.social.linkedin }}" rel="me">LinkedIn</a>
+  </nav>
+</div>

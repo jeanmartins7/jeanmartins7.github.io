@@ -1,0 +1,37 @@
+{{ define "main" }}
+  {{- $posts := where (where site.RegularPages "Section" "posts") "Draft" false -}}
+  {{- $recent := first 12 $posts.ByDate.Reverse -}}
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+    <article class="hx:w-full hx:break-words hx:flex hx:min-w-0 hx:justify-center hx:pb-8">
+      <main id="content" class="jv-shell hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-8 hx:md:px-12">
+        <header class="jv-hero">
+          <p class="jv-kicker">{{ site.Params.author.name }}</p>
+          <h1 class="jv-hero__title">{{ site.Title }}</h1>
+          <div class="jv-hero__intro content">{{ .Content }}</div>
+        </header>
+
+        <section class="jv-list" aria-labelledby="jv-recent">
+          <h2 id="jv-recent" class="jv-section-title">{{ T "recentPosts" }}</h2>
+          {{- range $recent }}
+            <article class="jv-item">
+              <time class="jv-item__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_medium" .Date }}</time>
+              <div class="jv-item__body">
+                <h3 class="jv-item__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                {{ with .Description }}<p class="jv-item__desc">{{ . }}</p>{{ end }}
+                {{ with .Params.tags }}
+                  <p class="jv-tags">{{ range . }}<a href="{{ (printf "/tags/%s/" (urlize .)) | relLangURL }}">#{{ . }}</a>{{ end }}</p>
+                {{ end }}
+              </div>
+            </article>
+          {{- else }}
+            <p class="jv-empty">{{ T "noResultsFound" }}</p>
+          {{- end }}
+          {{ with site.GetPage "/archives" }}
+            <p class="jv-more"><a href="{{ .RelPermalink }}">{{ T "allPosts" }} &rarr;</a></p>
+          {{ end }}
+        </section>
+      </main>
+    </article>
+  </div>
+{{ end }}

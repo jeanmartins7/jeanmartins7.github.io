@@ -1,5 +1,5 @@
 module github.com/jeanmartins7/jeanverso-site
 
-go 1.24.5
+go 1.27.3
 
-require github.com/hugo-sid/hugo-blog-awesome v1.20.0 // indirect
+require github.com/imfing/hextra v0.13.0 // indirect
