@@ -1,0 +1,113 @@
+/* Jeanverso — paleta "papel" (clara quente / carvão escuro) e tipografia editorial.
+   Sobrescreve as variáveis do Hextra para navbar, busca, TOC e rodapé seguirem o tema. */
+:root {
+  --hx-color-white: #faf7f0;
+  --hx-color-gray-100: #f1ece0;
+  --hx-color-gray-200: #e8e2d2;
+  --jv-ink: #2a2622;
+  --jv-muted: #6b6359;
+  --jv-rule: #e2dbca;
+  --jv-accent: #a63a1e;
+  --jv-accent-strong: #7f2a12;
+  --jv-accent-soft: rgba(166, 58, 30, 0.12);
+  --primary-hue: 20deg;
+  --primary-saturation: 62%;
+  --primary-lightness: 44%;
+  --jv-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --jv-sans: "Inter", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --jv-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html.dark {
+  --hx-color-dark: #1a1714;
+  --hx-color-neutral-800: #2a2520;
+  --hx-color-neutral-900: #23201c;
+  --jv-ink: #ece4d6;
+  --jv-muted: #a89e90;
+  --jv-rule: #3a332c;
+  --jv-accent: #e2a05a;
+  --jv-accent-strong: #f2bd82;
+  --jv-accent-soft: rgba(226, 160, 90, 0.16);
+  --primary-hue: 32deg;
+  --primary-saturation: 68%;
+  --primary-lightness: 62%;
+}
+
+body {
+  font-family: var(--jv-sans);
+  background: var(--hx-color-white);
+}
+html.dark body { background: var(--hx-color-dark); }
+
+code, kbd, pre, samp { font-family: var(--jv-mono); }
+
+/* Texto longo em serifa, como num livro. */
+.content p,
+.content li,
+.content blockquote {
+  font-family: var(--jv-serif);
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--jv-ink);
+}
+.content h1, .content h2, .content h3, h1 {
+  font-family: var(--jv-sans);
+  letter-spacing: -0.015em;
+}
+.content a:not(.hextra-card) {
+  color: var(--jv-accent);
+  text-decoration-color: var(--jv-accent-soft);
+  text-underline-offset: 3px;
+}
+.content a:hover { color: var(--jv-accent-strong); text-decoration-color: currentColor; }
+.content blockquote { border-inline-start: 3px solid var(--jv-accent); }
+
+/* Home */
+.jv-hero { padding: 2.5rem 0 1.5rem; border-bottom: 1px solid var(--jv-rule); }
+.jv-kicker {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--jv-accent);
+}
+.jv-hero__title {
+  font-family: var(--jv-serif); font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.05; margin: 0.35rem 0 1rem;
+  color: var(--jv-ink);
+}
+.jv-hero__intro p { font-size: 1.25rem; color: var(--jv-muted); margin: 0; }
+
+.jv-section-title {
+  margin: 2.5rem 0 0.5rem; font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--jv-muted);
+}
+.jv-item {
+  display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.5rem;
+  padding: 1.4rem 0; border-bottom: 1px solid var(--jv-rule);
+}
+.jv-item__date {
+  font-family: var(--jv-mono); font-size: 0.8rem; color: var(--jv-muted);
+  padding-top: 0.45rem; font-variant-numeric: tabular-nums;
+}
+.jv-item__title { font-family: var(--jv-serif); font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+.jv-item__title a { color: var(--jv-ink); text-decoration: none; }
+.jv-item__title a:hover { color: var(--jv-accent); }
+.jv-item__desc { margin-top: 0.4rem; font-family: var(--jv-serif); font-size: 1.1rem; line-height: 1.6; color: var(--jv-muted); }
+.jv-tags { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.8rem; }
+.jv-tags a { color: var(--jv-accent); text-decoration: none; }
+.jv-tags a:hover { text-decoration: underline; }
+.jv-more { margin-top: 1.75rem; font-weight: 600; }
+.jv-more a { color: var(--jv-accent); }
+.jv-empty { color: var(--jv-muted); padding: 2rem 0; }
+
+@media (max-width: 640px) {
+  .jv-item { grid-template-columns: 1fr; gap: 0.25rem; }
+  .jv-item__date { padding-top: 0; }
+}
+
+/* Rodapé */
+.jv-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+  font-size: 0.9rem; color: var(--jv-muted);
+}
+.jv-footer a { color: inherit; text-decoration: none; margin-inline-start: 1rem; }
+.jv-footer a:first-child { margin-inline-start: 0; }
+.jv-footer a:hover { color: var(--jv-accent); }
