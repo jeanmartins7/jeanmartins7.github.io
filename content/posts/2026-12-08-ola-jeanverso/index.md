@@ -13,7 +13,6 @@ Bem-vindo ao **Jeanverso**. Este é o primeiro post.
 - **Hugo** gera HTML estático a partir de arquivos Markdown.
 - **GitHub Actions** compila o site a cada push na branch `main`.
 - **GitHub Pages** hospeda o resultado de graça.
-- **Cloudflare** cuida do DNS de `jeanverso.com`.
 
 ## Como publicar um post novo
 
